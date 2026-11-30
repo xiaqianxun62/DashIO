@@ -76,7 +76,7 @@ quickref/
 │   ├── audio_tags.php   # 读音频标签（ID3 / FLAC / OGG / M4A ilst / WAV INFO），零依赖
 │   └── seed_loader.php  # 种子装载：fresh 清库重导 / append 增量合并
 ├── assets/
-│   ├── css/style.css    # 全站样式（单一主色、5 档字号、卡片不嵌套、浅色代码块）
+│   ├── css/style.css    # 全站样式（涂鸦笔记风、彩色实心偏移阴影、胶带/图钉装饰）
 │   ├── js/app.js        # 主题、Toast、复制、搜索联想、过滤、编辑弹窗
 │   ├── js/player.js     # 全站迷你播放器（单 audio 实例 + sessionStorage 续播）
 │   ├── js/upload.js     # 大文件分片上传（切片、逐片 POST、进度条、失败重试）
@@ -210,7 +210,7 @@ return [
   interview→target            其他→layers
   ```
 
-- 主题：`localStorage['tqr-theme']` 存 `dark` / `light`，`<head>` 内提前写入属性避免刷新闪白
+- 主题：默认浅色涂鸦纸；`localStorage['tqr-theme']` 存 `dark` / `light`，`<head>` 内提前写入属性避免刷新闪白；深色模式沿用同一套虚线与彩色偏移规则
 
 ---
 
@@ -272,6 +272,8 @@ php -S 127.0.0.1:8000 -t .
 
 ## 变更记录
 
+- **2026-11-30 手绘涂鸦风**：全站改为奶白纸底 + 签字黑虚线，阴影换成黄 / 红 / 青三支马克笔实心偏移；标题 Baloo 2 加粗 -3 度斜切，正文 Nunito 无衬线且不再使用等宽；卡片加入胶带、图钉、回形针装饰（纯 CSS），动效统一 150ms 线性；默认浅色主题，保留深色涂鸦变体。
+- **2026-11-30 铅笔手绘风**：全站改为暖米纸底 + 2B 铅笔灰线稿，标题 Caveat 手写体 / 正文 Georgia 衬线；按钮虚线、卡片 -1° 倾斜、输入下沿波浪线、硬偏移阴影；动效收敛到 150–200ms，四支彩色铅笔作为强调色；默认主题固定为浅色，保留深色手绘变体。
 - **2026-11-24 播放器懒加载**：`assets/js/player.js` 改为 `preload='none'` + 点播放才挂 `src`，首屏不再发 `media` 请求（此前一进首页就会用 preload=metadata 拉音频，线上实测一条 557KB / 1.34s 的 206 请求）；曲名仍从页面 JSON 直接显示，续播行为不变
 - **2026-11-24 分片改为 10MB/片**：`TQR_CHUNK_SIZE` 由 2MB 提到 10MB，`music_chunk_limit()` 去掉 8MB 旧上限，改为 `min(10MB, 主机单请求上限-64KB)`；阈值与单片一致，超过 10MB 才切分片，10MB 以内整包直传。`TQR_UPLOAD_MAX` 同步提到 50MB，避免出现「10 MB 上限」的误导提示
 - **2026-11-24 音乐分片上传**：新增 `upload.php`（init / chunk / finish / abort 四个 JSON 动作，管理员 + `X-CSRF-Token`）与 `assets/js/upload.js`（按 `data-chunk-size` 切片、逐片重试 2 次、进度条、离开拦截），`lib/music.php` 增加分片层（`music_chunk_*`）：分片落 `assets/music/.tmp`、256KB 流式合并、字节数校验、24h 超时清理、`.tmp/.htaccess` 全拒；超过单请求上限的大文件现在能传了，合并后按普通文件播放。顺带把 `music_validate_audio_file` / `music_unique_name` / `music_register_file` / `music_upload_message` 从 `music_store_upload` 里抽出来复用，并修了 WAV INFO 块不补对齐字节时 `IART` 读不到的问题

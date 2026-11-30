@@ -37,6 +37,8 @@ $pasteResult = null;
 $pastePreview = null;
 $old = ['md_text' => '', 'md_name' => '', 'md_slug' => ''];
 
+
+/* 鉴权 */
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $action = (string)($_POST['action'] ?? '');
     $old = [
@@ -214,7 +216,7 @@ page_header(['title' => '导入 Markdown']);
     </div>
     <div style="display:flex;gap:10px;margin-top:14px">
       <button class="btn btn-primary" type="submit" name="action" value="paste">直接导入</button>
-      <button class="btn" type="submit" name="action" value="preview_paste">只看解析结果</button>
+      <button class="btn" type="submit" name="action" value="preview_paste">解析结果</button>
     </div>
   </form>
 </section>
@@ -228,10 +230,10 @@ page_header(['title' => '导入 Markdown']);
     <table style="width:100%;border-collapse:collapse">
       <?php foreach ($preview as $p): ?>
       <tr>
-        <td style="padding:8px 6px;border-bottom:1px solid var(--line)"><?= e($p['file']) ?></td>
-        <td style="padding:8px 6px;border-bottom:1px solid var(--line);color:var(--fg-soft)"><?= e($p['name']) ?></td>
-        <td style="padding:8px 6px;border-bottom:1px solid var(--line);color:var(--fg-soft)"><?= (int)$p['cats'] ?> 个分类</td>
-        <td style="padding:8px 6px;border-bottom:1px solid var(--line);color:var(--fg-soft)"><?= (int)$p['entries'] ?> 条</td>
+        <td style="padding:8px 6px;border-bottom:2px dashed var(--line)"><?= e($p['file']) ?></td>
+        <td style="padding:8px 6px;border-bottom:2px dashed var(--line);color:var(--fg-soft)"><?= e($p['name']) ?></td>
+        <td style="padding:8px 6px;border-bottom:2px dashed var(--line);color:var(--fg-soft)"><?= (int)$p['cats'] ?> 个分类</td>
+        <td style="padding:8px 6px;border-bottom:2px dashed var(--line);color:var(--fg-soft)"><?= (int)$p['entries'] ?> 条</td>
       </tr>
       <?php endforeach; ?>
     </table>

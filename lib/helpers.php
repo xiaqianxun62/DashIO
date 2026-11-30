@@ -187,7 +187,7 @@ function page_header(array $opts = []): void
 <title><?= $title ? e($title) . ' · ' . e($site) : e($site) ?></title>
 <link rel="icon" type="image/svg+xml" href="<?= u('assets/favicon.svg') ?>">
 <link rel="stylesheet" href="<?= u('assets/css/style.css') ?>?v=<?= (int)@filemtime(__DIR__ . '/../assets/css/style.css') ?>">
-<script>try{if(localStorage.getItem('tqr-theme')==='dark'){document.documentElement.setAttribute('data-theme','dark');}}catch(e){}</script>
+<script>try{document.documentElement.setAttribute('data-theme',localStorage.getItem('tqr-theme')==='dark'?'dark':'light');}catch(e){}</script>
 </head>
 <body>
 <header class="topbar">

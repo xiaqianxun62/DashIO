@@ -403,59 +403,69 @@ $B = install_base();
 <title>安装向导 · TechQuickRef</title>
 
 <style>
-
-  :root { --pri:#2563eb; --pri-hover:#1d4ed8; --pri-soft:#eff4ff; --bg:#f7f8fa; --card:#fff; --fg:#171a20; --soft:#5c6470; --line:#e5e7ec; --err:#b42318; }
-
+  :root {
+    --ink:#2c2c2c; --cream:#fffef5; --red:#ff6b6b; --teal:#4ecdc4; --yellow:#ffd93d; --olive:#a98d16;
+    --ink-rgb:44,44,44; --cream-rgb:255,254,245;
+    --ink-vermilion:var(--red); --ink-lake-blue:var(--teal); --ink-grass:var(--olive); --ink-amber:var(--olive);
+  }
   * { box-sizing:border-box; }
-
-  body { margin:0; font-family:"Segoe UI","Microsoft YaHei",sans-serif; background:var(--bg); color:var(--fg); }
-
-  .wrap { max-width:760px; margin:40px auto; padding:0 16px; }
-
-  .card { background:var(--card); border:1px solid var(--line); border-radius:8px; padding:28px; margin-bottom:16px; }
-
-  h1 { font-size:20px; } h2 { font-size:16px; margin:0 0 12px; }
-
-  .logo { width:34px; height:34px; margin-bottom:10px; }
-
+  [hidden] { display:none !important; }
+  body { margin:0; font-family:"Nunito","Segoe UI",system-ui,sans-serif; background:var(--cream); color:var(--ink); font-size:16px; line-height:1.65; }
+  .wrap { max-width:760px; margin:48px auto; padding:0 24px; }
+  .card {
+    position:relative; background:var(--cream); border:3px dashed var(--ink); border-radius:2px; padding:32px;
+    margin-bottom:24px; box-shadow:5px 5px 0 var(--yellow);
+    transition:transform 150ms linear, box-shadow 150ms linear;
+  }
+  .card:hover { transform:rotate(-1deg) translateY(-4px); box-shadow:8px 8px 0 var(--red); }
+  .card::before {
+    content:""; position:absolute; top:-10px; left:16px; width:96px; height:24px;
+    background:rgba(255,217,61,.8);
+    clip-path:polygon(0 0, 7px 6px, 0 12px, 7px 18px, 0 24px, 100% 24px, calc(100% - 7px) 18px, 100% 12px, calc(100% - 7px) 6px, 100% 0);
+    transform:rotate(-4deg); pointer-events:none;
+  }
+  h1 { font-family:"Baloo 2","Comic Sans MS","Trebuchet MS",sans-serif; font-size:44px; line-height:1.1; letter-spacing:.02em; margin:0 0 12px; transform:rotate(-3deg); }
+  h2 { font-family:"Baloo 2","Comic Sans MS","Trebuchet MS",sans-serif; font-size:24px; line-height:1.25; margin:0 0 16px; padding-bottom:8px; border-bottom:2px dashed var(--ink); transform:rotate(-3deg); }
+  .logo { width:34px; height:34px; margin-bottom:10px; transform:rotate(-3deg); }
+  p { margin:8px 0; }
+  .sub { color:rgba(var(--ink-rgb),.72); }
   table.chk { width:100%; border-collapse:collapse; margin:8px 0; }
-
-  table.chk td { padding:7px 6px; border-bottom:1px solid var(--line); font-size:14px; }
-
-  .ok { color:#1e8e4e; font-weight:600; } .bad { color:var(--err); font-weight:600; }
-
-  label.f { display:block; margin:12px 0 4px; font-size:13px; color:var(--soft); font-weight:600; }
-
-  input[type=text], input[type=password], input[type=search] { width:100%; padding:9px 12px; border:1px solid var(--line); border-radius:6px; font-size:14px; background:#fff; }
-
-  input:focus { outline:none; border-color:var(--pri); box-shadow:0 0 0 3px var(--pri-soft, #eff4ff); }
-
-  .grid2 { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
-
-  .radios { display:flex; gap:18px; margin:10px 0; flex-wrap:wrap; }
-
+  table.chk td { padding:8px 6px; border-bottom:2px dashed rgba(var(--ink-rgb),.35); font-size:14px; }
+  .ok { color:var(--olive); font-weight:800; }
+  .bad { color:var(--red); font-weight:800; }
+  label.f { display:block; margin:16px 0 4px; font-family:"Baloo 2","Comic Sans MS","Trebuchet MS",sans-serif; font-size:14px; font-weight:600; letter-spacing:.12em; }
+  input[type=text], input[type=password], input[type=search] {
+    width:100%; padding:12px 16px; color:var(--ink); font-family:inherit; font-size:16px;
+    background:var(--cream); border:2px dashed var(--ink); border-radius:2px;
+    transition:border-color 200ms linear, box-shadow 200ms linear;
+  }
+  input:focus { border-color:var(--red); box-shadow:2px 2px 0 var(--yellow); outline:none; }
+  .grid2 { display:grid; grid-template-columns:1fr 1fr; gap:24px; }
+  .radios { display:flex; gap:18px; margin:12px 0; flex-wrap:wrap; }
   .radios label { display:flex; gap:6px; align-items:center; font-size:14px; }
-
-  button.primary { background:var(--pri); color:#fff; border:none; padding:10px 24px; border-radius:8px; font-size:14px; cursor:pointer; margin-top:18px; }
-
-  button.primary:hover { background:var(--pri-hover); }
-
-  .msg { padding:12px 14px; border-radius:8px; margin:12px 0; font-size:14px; }
-
-  .msg.err { background:#fdecea; color:var(--err); border:1px solid #f5c6c0; }
-
-  .msg.ok { background:#e9f9ef; color:#1e8e4e; border:1px solid #bfe8cd; }
-
-  .hint { font-size:13px; color:var(--soft); line-height:1.7; background:#f2f4f7; padding:10px 12px; border-radius:8px; }
-
-  a { color:var(--pri); text-decoration:none; }
-
-  .divider { height:1px; background:var(--line); margin:22px 0; }
-
-  code { background:#f2f4f7; padding:1px 6px; border-radius:4px; font-size:13px; }
-
+  button.primary {
+    display:inline-flex; align-items:center; justify-content:center; gap:8px;
+    padding:12px 24px; color:var(--ink); background:var(--cream);
+    font-family:"Baloo 2","Comic Sans MS","Trebuchet MS",sans-serif;
+    font-weight:800; font-size:18px; letter-spacing:.12em; text-transform:uppercase;
+    border:2px dashed var(--ink); border-radius:2px;
+    box-shadow:4px 4px 0 var(--red); cursor:pointer; margin-top:18px;
+    transition:transform 150ms linear, box-shadow 150ms linear, background-color 150ms linear, color 150ms linear;
+  }
+  button.primary:hover { background:var(--ink); color:var(--cream); box-shadow:6px 6px 0 var(--teal); transform:translate(-1px,-4px) rotate(1deg); }
+  button.primary:active { transform:translate(3px,3px) scale(.98); box-shadow:none; }
+  button.primary:focus-visible { outline:2px dashed var(--teal); outline-offset:3px; }
+  .msg { padding:12px 14px; margin:12px 0; font-size:14px; border:2px dashed var(--ink); border-left-width:4px; background:rgba(255,217,61,.2); }
+  .msg.err { color:var(--red); border-left-color:var(--red); }
+  .msg.ok { color:var(--olive); border-left-color:var(--olive); }
+  .hint { font-size:14px; color:rgba(var(--ink-rgb),.72); line-height:1.65; background:transparent; border-left:2px dashed var(--teal); padding:2px 0 2px 10px; }
+  a { color:var(--teal); text-decoration:none; border-bottom:2px dashed currentColor; }
+  a:hover { color:var(--red); }
+  .divider { border-top:2px dashed var(--ink); margin:22px 0; }
+  code { font-family:inherit; padding:0 2px; border-bottom:2px dashed var(--teal); font-size:14px; }
   #sqliteFields { display:none; }
-
+  @media (max-width:720px) { .grid2 { grid-template-columns:1fr; } .wrap { padding:0 16px; } .card { padding:24px; } h1 { font-size:32px; } h2 { font-size:18px; } }
+  @media (prefers-reduced-motion:reduce) { *,*::before,*::after { transition-duration:.01ms !important; animation-duration:.01ms !important; } }
 </style>
 
 </head>
@@ -466,11 +476,11 @@ $B = install_base();
 
   <div class="card">
 
-    <div class="logo"><svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="#2563eb" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 3 14h7l-1 8 10-12h-7l1-8Z"/></svg></div>
+    <div class="logo"><svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="#ff6b6b" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 3 14h7l-1 8 10-12h-7l1-8Z"/></svg></div>
 
     <h1>TechQuickRef 安装向导</h1>
 
-    <p style="color:#5a6478;font-size:14px;">PHP + MySQL/MariaDB 驱动的团队技术速查清单（仿 quickref.cn）</p>
+    <p class="sub">PHP + MySQL/MariaDB 驱动的团队技术速查清单（仿 quickref.cn）</p>
 
   </div>
 
@@ -480,11 +490,11 @@ $B = install_base();
 
   <div class="card">
 
-    <h2>🎉 安装完成</h2>
+    <h2>安装完成</h2>
 
     <?php foreach ($done as $d): ?><div class="msg ok"><?= h($d) ?></div><?php endforeach; ?>
 
-    <p style="font-size:14px;">现在可以进入系统。默认种子包含 PHP / HTML / CSS / JavaScript / MySQL / Java / C# / .NET / WPF / WinForm 十个技术栈的速查清单，登录管理员后可自由增删改。</p>
+    <p>现在可以进入系统。默认种子包含 PHP / HTML / CSS / JavaScript / MySQL / Java / C# / .NET / WPF / WinForm 十个技术栈的速查清单，登录管理员后可自由增删改。</p>
 
     <p>
 
@@ -492,7 +502,7 @@ $B = install_base();
 
       &nbsp;
 
-      <a href="<?= $B ?>/login.php"><button class="primary" style="background:#8a93a8" type="button">先去登录</button></a>
+      <a href="<?= $B ?>/login.php"><button class="primary" type="button">先去登录</button></a>
 
     </p>
 
@@ -518,15 +528,15 @@ $B = install_base();
 
     <h2>系统已安装</h2>
 
-    <p style="font-size:14px;">检测到 <code>config.php</code> 且数据库连接正常。如需重新安装，请使用下方危险操作。</p>
+    <p>检测到 <code>config.php</code> 且数据库连接正常。如需重新安装，请使用下方危险操作。</p>
 
     <p><a href="<?= $B ?>/index.php">进入首页 →</a></p>
 
     <div class="divider"></div>
 
-    <h2 style="color:var(--err)">危险操作：重新安装</h2>
+    <h2 style="color:var(--ink-vermilion)">危险操作：重新安装</h2>
 
-    <p style="font-size:13px;color:#7a8499;">将删除 config.php 并重新进入安装流程；数据库中的数据不会删除，重装时可选择「全新导入」覆盖原种子数据。</p>
+    <p class="sub">将删除 config.php 并重新进入安装流程；数据库中的数据不会删除，重装时可选择「全新导入」覆盖原种子数据。</p>
 
     <form method="post" onsubmit="return confirm('确认要删除 config.php 并重新安装吗？')">
 
@@ -536,7 +546,7 @@ $B = install_base();
 
       <input type="text" name="confirm" placeholder="RESET" required>
 
-      <button class="primary" type="submit" style="background:var(--err)">执行重置</button>
+      <button class="primary" type="submit">执行重置</button>
 
     </form>
 

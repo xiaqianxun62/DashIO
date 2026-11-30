@@ -77,14 +77,14 @@ page_header(['title' => '导入种子数据']);
   <table class="chk" style="width:100%;border-collapse:collapse">
     <?php foreach ($pending as $p): ?>
       <tr>
-        <td style="padding:8px 6px;border-bottom:1px solid var(--line)"><?= e($p['name']) ?></td>
-        <td style="padding:8px 6px;border-bottom:1px solid var(--line);color:var(--fg-soft)"><?= e($p['slug']) ?></td>
-        <td style="padding:8px 6px;border-bottom:1px solid var(--line);color:var(--fg-soft)"><?= (int)$p['count'] ?> 条</td>
-        <td style="padding:8px 6px;border-bottom:1px solid var(--line);text-align:right">
+        <td style="padding:8px 6px;border-bottom:2px dashed var(--line)"><?= e($p['name']) ?></td>
+        <td style="padding:8px 6px;border-bottom:2px dashed var(--line);color:var(--fg-soft)"><?= e($p['slug']) ?></td>
+        <td style="padding:8px 6px;border-bottom:2px dashed var(--line);color:var(--fg-soft)"><?= (int)$p['count'] ?> 条</td>
+        <td style="padding:8px 6px;border-bottom:2px dashed var(--line);text-align:right">
           <?php if ($p['exists']): ?>
-            <span style="color:#b7791f">已存在 · 合并补齐</span>
+            <span style="color:var(--ink-amber)">已存在 · 合并补齐</span>
           <?php else: ?>
-            <span style="color:#1e8e4e">待导入</span>
+            <span style="color:var(--ink-grass)">待导入</span>
           <?php endif; ?>
         </td>
       </tr>

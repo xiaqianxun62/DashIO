@@ -18,7 +18,7 @@
   }
   var saved = null;
   try { saved = localStorage.getItem('tqr-theme'); } catch (e) {}
-  applyTheme(saved || (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'));
+  applyTheme(saved === 'dark' ? 'dark' : 'light');
   if (themeBtn) {
     themeBtn.addEventListener('click', function () {
       var cur = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
@@ -310,11 +310,11 @@
       if (code) {
         var cs = window.getComputedStyle(code);
         var font = cs.fontStyle + ' ' + cs.fontWeight + ' ' + cs.fontSize + ' ' + cs.fontFamily;
-        /* 文本宽 + 代码块左右内边距 30 + 边框 2 + 卡片左右内边距 32 + 边框 2 */
-        need = Math.ceil(longestLineWidth(code, font)) + 66;
+        /* 文本宽 + 代码块左右内边距 32 + 边框 4 + 卡片左右内边距 64 + 边框 6 */
+        need = Math.ceil(longestLineWidth(code, font)) + 106;
       }
       /* 卡片宽度 = 最长一行代码的实际宽度，只有在超过可视宽度时才折行 */
-      card.style.flexBasis = Math.min(Math.max(need, 320), avail) + 'px';
+      card.style.flexBasis = Math.min(Math.max(need, 360), avail) + 'px';
     }
   }
 
