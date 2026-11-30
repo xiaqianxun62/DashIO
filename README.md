@@ -260,6 +260,26 @@ php -S 127.0.0.1:8000 -t .
 
 ---
 
+## CodeIgniter 4 迁移（进行中）
+
+项目正在分阶段迁移到 CodeIgniter 4，当前完成第一阶段：
+
+- 新增 `composer.json`，约束 `codeigniter4/framework ^4.4`（兼容 4.5+ 的 `Boot::bootWeb()` 启动方式）
+- 根目录 `index.php` 已改为 CI4 前端控制器，`public/index.php` 保留为等价入口；`.htaccess` 把非静态请求重写到 `index.php`
+- 新增 `app/Config/`、`app/Controllers/`、`app/Helpers/`、`app/Views/` 与 `writable/`
+- 首页 `/` 已由 `App\Controllers\Home` 渲染，数据库配置继续复用根目录 `config.php`
+- 旧入口文件（`index.php`、`sheet.php`、`api.php` 等）暂时保留，确保迁移期间站点可用
+
+本地准备依赖：
+
+```bash
+composer install
+```
+
+共享主机没有 Composer 时，先在本地执行 `composer install`，再把 `vendor/` 一并上传。依赖未安装时访问 CI4 入口会收到明确提示。
+
+后续阶段：清单页 → 搜索 → 登录/权限 → API → 管理后台 → 音乐/上传 → 导入工具。
+
 ## 已知限制
 
 - 条目一次性全量展示，没有分页；条目特别多（几千条以上）时清单页会较长

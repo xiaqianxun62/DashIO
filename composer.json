@@ -1,0 +1,22 @@
+{
+  "name": "techquickref/quickref",
+  "description": "TechQuickRef 技术速查清单（CodeIgniter 4 迁移版）",
+  "type": "project",
+  "require": {
+    "php": ">=7.4",
+    "codeigniter4/framework": "^4.4"
+  },
+  "autoload": {
+    "psr-4": {
+      "App\\": "app/"
+    }
+  },
+  "config": {
+    "allow-plugins": {
+      "codeigniter4/framework": true
+    }
+  },
+  "scripts": {
+    "test": "phpunit"
+  }
+}

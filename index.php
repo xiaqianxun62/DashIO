@@ -1,66 +1,55 @@
 <?php
+
 declare(strict_types=1);
-require_once __DIR__ . '/lib/db.php';
-require_once __DIR__ . '/lib/helpers.php';
 
-$stacks = q_all(
-    'SELECT s.*,
-        (SELECT COUNT(*) FROM categories c WHERE c.stack_id = s.id) AS cat_count,
-        (SELECT COUNT(*) FROM entries e
-            JOIN categories c ON e.category_id = c.id
-            WHERE c.stack_id = s.id) AS entry_count
-     FROM stacks s
-     ORDER BY s.sort, s.id'
-);
+use CodeIgniter\Boot;
 
-$groups = [];
-foreach ($stacks as $st) {
-    $groups[(string)$st['grp']][] = $st;
+/*
+ * CodeIgniter 4 前端控制器（站点根目录入口）。
+ * 旧首页逻辑已迁移到 App\Controllers\Home。
+ */
+
+define('ROOTPATH', __DIR__ . DIRECTORY_SEPARATOR);
+define('APP_NAMESPACE', 'App');
+define('APPPATH', ROOTPATH . 'app' . DIRECTORY_SEPARATOR);
+define('BASEPATH', ROOTPATH . 'vendor' . DIRECTORY_SEPARATOR . 'codeigniter4' . DIRECTORY_SEPARATOR . 'framework' . DIRECTORY_SEPARATOR . 'system' . DIRECTORY_SEPARATOR);
+define('FCPATH', ROOTPATH);
+define('WRITEPATH', ROOTPATH . 'writable' . DIRECTORY_SEPARATOR);
+
+$vendorAutoload = ROOTPATH . 'vendor' . DIRECTORY_SEPARATOR . 'autoload.php';
+if (!is_file($vendorAutoload)) {
+    http_response_code(500);
+    header('Content-Type: text/plain; charset=utf-8');
+    echo "CodeIgniter 依赖尚未安装。请在项目根目录运行：composer install\n";
+    echo "共享主机环境请在本地 composer install 后，把 vendor/ 一起上传。\n";
+    exit;
 }
-$stats = stats_counts();
 
-page_header();
-?>
-<section class="hero">
-  <h1 class="hero-title">技术栈速查清单</h1>
-  <p class="hero-sub">为个人与团队整理的开发速查手册 · 覆盖 <?= (int)$stats['stacks'] ?> 个技术栈 / <?= (int)$stats['entries'] ?> 条速查</p>
-  <form class="hero-search" action="<?= u('search.php') ?>" method="get" autocomplete="off">
-    <input class="js-suggest-input" type="search" name="q" placeholder="输入关键词，如：foreach / flex / JOIN / async / LINQ …" autocomplete="off">
-    <button type="submit">搜索</button>
-    <div class="suggest-box js-suggest-box" hidden></div>
-  </form>
-  <div class="hero-stats">
-    <span><?= icon('book-open') ?><?= (int)$stats['stacks'] ?> 个技术栈</span>
-    <span><?= icon('folder-open') ?><?= (int)$stats['cats'] ?> 个分类</span>
-    <span><?= icon('zap') ?><?= (int)$stats['entries'] ?> 条速查</span>
-    <?php if (is_admin()): ?><span><?= icon('pencil') ?>管理员已登录，可直接编辑条目</span><?php endif; ?>
-  </div>
-</section>
+require_once $vendorAutoload;
 
-<?php if ($stats['stacks'] === 0): ?>
-<section class="empty-tip">
-  <h2><?= icon('inbox') ?>知识库还是空的</h2>
-  <p class="hint">请检查 <code>data/seed</code> 目录下的种子文件是否存在，或重新运行 <a href="<?= u('install.php') ?>">安装向导</a>。</p>
-</section>
-<?php endif; ?>
+// CI4 Boot 依赖的 Composer 路径常量（标准流程由 Config/Constants.php 定义）
+defined('COMPOSER_PATH') || define('COMPOSER_PATH', $vendorAutoload);
 
-<?php foreach ($groups as $gname => $list): ?>
-<section class="stack-group">
-  <h2 class="group-title"><span class="group-bar"></span><?= e($gname) ?></h2>
-  <div class="stack-grid">
-    <?php foreach ($list as $st): ?>
-    <a class="stack-card" href="<?= u('sheet.php') ?>?stack=<?= urlencode((string)$st['slug']) ?>">
-      <div class="stack-icon"><?= stack_icon((string)$st['slug'], (string)($st['icon'] ?? '')) ?></div>
-      <div class="stack-body">
-        <div class="stack-name"><?= e((string)$st['name']) ?></div>
-        <div class="stack-desc"><?= e((string)$st['description']) ?></div>
-        <div class="stack-meta"><?= (int)$st['entry_count'] ?> 条速查 · <?= (int)$st['cat_count'] ?> 个分类</div>
-      </div>
-    </a>
-    <?php endforeach; ?>
-  </div>
-</section>
-<?php endforeach; ?>
+$pathsFile = APPPATH . 'Config' . DIRECTORY_SEPARATOR . 'Paths.php';
+require_once $pathsFile;
+require_once APPPATH . 'Config' . DIRECTORY_SEPARATOR . 'Constants.php';
 
-<?php
-page_footer();
+/** @var \Config\Paths $paths */
+$paths = new \Config\Paths();
+$system = rtrim($paths->systemDirectory, '\\/ ');
+
+if (is_file($system . DIRECTORY_SEPARATOR . 'Boot.php')) {
+    require_once $system . DIRECTORY_SEPARATOR . 'Boot.php';
+    exit(Boot::bootWeb($paths));
+}
+
+$bootstrap = $system . DIRECTORY_SEPARATOR . 'bootstrap.php';
+if (is_file($bootstrap)) {
+    require_once $bootstrap;
+    return;
+}
+
+http_response_code(500);
+header('Content-Type: text/plain; charset=utf-8');
+echo '找不到 CodeIgniter 启动文件：Boot.php / bootstrap.php';
+exit;
